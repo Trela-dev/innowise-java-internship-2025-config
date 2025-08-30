@@ -23,10 +23,16 @@ management:
   endpoints:
     web:
       exposure:
-        include: "*"
+        include: heapdump, threaddump, health, metrics, prometheus, circuitbreakers
   endpoint:
     health:
       show-details: always
+    heapdump:
+      access: unrestricted
+    metrics:
+      access: unrestricted
+    prometheus:
+      access: unrestricted
 
 resilience4j:
   circuitbreaker:
